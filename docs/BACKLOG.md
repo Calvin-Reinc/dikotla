@@ -1,4 +1,4 @@
-
+## Dikotla
 ```text
 Project: Dikotla (Recipe Planner)
 Stack: Java 21, Spring Boot 4, PostgreSQL, Flyway, React 19 (Vite), Docker, Spring AI
