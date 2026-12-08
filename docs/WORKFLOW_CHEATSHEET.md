@@ -114,10 +114,3 @@ Then go back to Part 1, step 2, for the next issue.
 | Card didn't move to Done | Project → Workflows → enable *Item closed* and *Pull request merged* |
 | Undo last commit, keep changes | `git reset --soft HEAD~1` |
 | Pushed a secret | Rotate it first, then clean history. Deleting the commit alone is not enough |
-
----
-
-## Sprint 0 first run
-1. Make sure `main` has at least one commit on GitHub.
-2. **TS-01:** commit `create_issues.sh` under `scripts/` on a branch, push, open the PR on the web, merge.
-3. **US-01B:** monorepo, `docker-compose.yml`, Spring Boot skeleton, health endpoint, Swagger. Follow Parts 1–3.
