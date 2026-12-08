@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: dikotla
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/dikotla}
+    username: ${DB_USER:dikotla}
+    password: ${DB_PASSWORD:dikotla}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+
