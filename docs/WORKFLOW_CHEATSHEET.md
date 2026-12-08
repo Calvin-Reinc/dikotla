@@ -102,27 +102,6 @@ Then go back to Part 1, step 2, for the next issue.
 
 ---
 
-## Optional: PR template
-Save as `.github/pull_request_template.md` so the web UI pre-fills your PR description:
-
-```markdown
-Closes #
-
-## What
--
-
-## How I tested
--
-
-## Checklist
-- [ ] Acceptance criteria ticked in the issue
-- [ ] Backend: tests pass + endpoint tried in Swagger/curl
-- [ ] Frontend: build passes, no console errors, mobile checked
-- [ ] No secrets or debug leftovers
-```
-
----
-
 ## Quick fixes
 
 | Problem | Fix |
