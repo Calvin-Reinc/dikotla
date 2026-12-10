@@ -36,3 +36,92 @@
 .status-error {
   color: #b91c1c;
 }
+.search-section {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.search-label {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.search-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+}
+
+.search-input:focus {
+  outline: 2px solid #2563eb;
+  border-color: transparent;
+}
+
+.search-status,
+.search-empty {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+.search-error {
+  margin: 0;
+  color: #b91c1c;
+  font-size: 0.95rem;
+}
+
+.search-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.search-results li + li {
+  border-top: 1px solid #e5e7eb;
+}
+
+.search-result-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: #ffffff;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.search-result-btn:hover {
+  background: #f3f4f6;
+}
+
+.ingredient-name {
+  text-transform: capitalize;
+  font-weight: 500;
+  color: #111827;
+}
+
+.ingredient-category {
+  font-size: 0.8rem;
+  color: #4b5563;
+  background: #f3f4f6;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  text-transform: capitalize;
+}
+
+.selected-preview {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #15803d;
+}
