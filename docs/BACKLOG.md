@@ -69,7 +69,7 @@ Approach: Backend first, frontend second. Every feature is split into a Backend 
     * [ ] Sprint 0 and Sprint 1 issues are in `Sprint Ready`; everything else is in `Backlog`.
 
 * **`US-01B` | Walking Skeleton: API, Database & Health Check** `[Priority: MVP]` `[Layer: B]` `[Points: 2]` `[Sprint 0]`
-  * **Story:** As a developer, I want the Spring Boot API connected to PostgreSQL with Flyway so I can build features on a working backend pipeline.
+  * **Story:** I want the Spring Boot API connected to PostgreSQL with Flyway so I can build features on a working backend pipeline.
   * **Acceptance Criteria:**
     * [ ] `docker compose up` starts PostgreSQL cleanly with a persistent volume.
     * [ ] Spring Boot connects to Postgres and runs Flyway without errors.
@@ -78,7 +78,7 @@ Approach: Backend first, frontend second. Every feature is split into a Backend 
     * [ ] CORS is configured for `http://localhost:5173`.
 
 * **`US-01F` | Walking Skeleton: React Health Check** `[Priority: MVP]` `[Layer: F]` `[Points: 2]` `[Sprint 3]`
-  * **Story:** As a developer, I want the React app to call the API so I know the full pipeline works end to end.
+  * **Story:** Here I want the React app to call the API so I know the full pipeline works end to end.
   * **Acceptance Criteria:**
     * [ ] Vite + React app is scaffolded in `/frontend` with `VITE_API_URL` env variable.
     * [ ] React displays the live API health status in the browser ("Backend Status: UP").
@@ -89,14 +89,14 @@ Approach: Backend first, frontend second. Every feature is split into a Backend 
 #### E2: Ingredient Dataset & Pantry (MVP)
 
 * **`US-02` | Seed Ingredient & Starter Recipe Dataset** `[Priority: MVP]` `[Layer: B]` `[Points: 3]` `[Sprint 1]`
-  * **Story:** As a developer, I want the database seeded with a real ingredient and starter recipe dataset on startup so search and suggestions work immediately.
+  * **Story:** I want the database seeded with a real ingredient and starter recipe dataset on startup so search and suggestions work immediately.
   * **Acceptance Criteria:**
     * [ ] Flyway creates `ingredients`, `recipes`, and `recipe_ingredients` tables.
     * [ ] Startup seeder loads normalized ingredients (e.g., name, category) and 50–100 starter recipes idempotently (does not duplicate on restart).
     * [ ] Row counts verified with a SQL query after two consecutive restarts.
 
 * **`US-03B` | Ingredient Search API** `[Priority: MVP]` `[Layer: B]` `[Points: 2]` `[Sprint 1]`
-  * **Story:** As a developer, I want an endpoint that searches ingredients by name so the UI can offer suggestions as the user types.
+  * **Story:** I want an endpoint that searches ingredients by name so the UI can offer suggestions as the user types.
   * **Acceptance Criteria:**
     * [ ] `GET /api/ingredients?q=tom` performs a case-insensitive partial match (capped at ~15 results).
     * [ ] Returns a list of `record` DTOs (`id`, `name`, `category`), not JPA entities.
