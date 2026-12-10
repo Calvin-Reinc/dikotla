@@ -52,16 +52,16 @@ class GlobalExceptionHandlerTest {
                 .andExpect(jsonPath("$.timestamp").exists());
     }
 
-//    @Test
-//    void returns400WithConsistentBodyWhenValidationFails() throws Exception {
-//        mockMvc.perform(post("/test/validate")
-//                        .contentType(MediaType.APPLICATION_JSON)
-//                        .content("{\"name\": \"\"}"))
-//                .andExpect(status().isBadRequest())
-//                .andExpect(jsonPath("$.status").value(400))
-//                .andExpect(jsonPath("$.message").isNotEmpty())
-//                .andExpect(jsonPath("$.timestamp").exists());
-//    }
+    @Test
+    void returns400WithConsistentBodyWhenValidationFails() throws Exception {
+        mockMvc.perform(post("/test/validate")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\": \"\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400))
+                .andExpect(jsonPath("$.message").isNotEmpty())
+                .andExpect(jsonPath("$.timestamp").exists());
+    }
 
     @RestController
     @RequestMapping("/test")
@@ -82,10 +82,10 @@ class GlobalExceptionHandlerTest {
             throw new IllegalStateException("Internal detail");
         }
 
-//        @PostMapping("/test/validate")
-//        void validate(@Valid @RequestBody SampleRequest request) {
-//        }
-//
-//        record SampleRequest(@NotBlank(message = "name must not be blank") String name) {}
+        @PostMapping("/validate")
+        void validate(@Valid @RequestBody SampleRequest request) {
+        }
+
+        record SampleRequest(@NotBlank(message = "name must not be blank") String name) {}
     }
 }
