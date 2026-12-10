@@ -4,6 +4,7 @@ import org.dikotla.backend.exception.GlobalExceptionHandler;
 import org.dikotla.backend.exception.ResourceNotFoundException;
 import org.dikotla.backend.recipe.dto.RecipeDetailResponse;
 import org.dikotla.backend.recipe.dto.RecipeIngredientResponse;
+import org.dikotla.backend.recipe.service.RecipeMatchService;
 import org.dikotla.backend.recipe.service.RecipeService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,6 +29,9 @@ class RecipeControllerTest {
 
     @MockitoBean
     private RecipeService recipeService;
+
+    @MockitoBean
+    private RecipeMatchService recipeMatchService;
 
     @Test
     void getRecipeByIdReturnsRecipeDetails() throws Exception {
