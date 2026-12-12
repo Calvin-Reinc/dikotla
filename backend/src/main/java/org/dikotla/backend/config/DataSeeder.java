@@ -90,7 +90,7 @@ public class DataSeeder implements CommandLineRunner {
                 seed.servings(),
                 instructions
         );
-
+        // check if the recipeIngredient its in ingredients
         for (RecipeIngredientSeed item : seed.ingredients()) {
             String key = item.name().trim().toLowerCase();
             Ingredient ingredient = ingredientByName.get(key);

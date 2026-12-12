@@ -25,6 +25,7 @@ function IngredientSearch({ onSelectIngredient }) {
 
     const controller = new AbortController();
 
+    //Call the backend API to search for ingredients based on the debounced query
     async function searchIngredients() {
       try {
         setLoading(true);
@@ -51,7 +52,7 @@ function IngredientSearch({ onSelectIngredient }) {
         }
       }
     }
-
+    // Call the search function
     searchIngredients();
 
     return () => controller.abort();
@@ -71,6 +72,15 @@ function IngredientSearch({ onSelectIngredient }) {
 
   const showEmptyState =
     debouncedQuery.length > 0 && !loading && !error && results.length === 0;
+
+  function handleIngredientSelect(ingredient) {
+    onSelectIngredient(ingredient); // Add it to the pantry
+    setQuery("");                   // Clear the input
+    setDebouncedQuery("");          // Clear the active search
+    setResults([]);
+    setError(null);
+  }
+
 
   return (
     <section className="search-section">
@@ -102,7 +112,7 @@ function IngredientSearch({ onSelectIngredient }) {
               <button
                 type="button"
                 className="search-result-btn"
-                onClick={() => onSelectIngredient(ingredient)}
+                onClick={() => handleIngredientSelect(ingredient)}
               >
                 <span className="ingredient-name">{ingredient.name}</span>
                 <span className="ingredient-category">{ingredient.category}</span>
