@@ -1,4 +1,4 @@
-function PantryBasket({ items, onRemove, onClear }) {
+function PantryBasket({ items, onRemove, onClear}) {
   return (
     <section className="pantry-section">
       <div className="pantry-header">

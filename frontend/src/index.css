@@ -210,3 +210,127 @@
 .remove-item-btn:hover {
   color: #b91c1c;
 }
+
+/* Recipe suggestions */
+.pantry-actions {
+  margin-top: 1.25rem;
+}
+
+.find-recipes-btn {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: #2563eb;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.find-recipes-btn:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.find-recipes-btn:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.suggestions-section {
+  margin-top: 2rem;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 1.5rem;
+}
+
+.suggestions-section h2 {
+  margin: 0 0 1rem;
+  font-size: 1.35rem;
+}
+
+.recipes-message {
+  color: #4b5563;
+  background: #f9fafb;
+  border: 1px dashed #d1d5db;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.recipes-error {
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.recipe-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 1rem;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.recipe-card-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.recipe-card-title {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #111827;
+}
+
+.match-badge {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+}
+
+.match-badge--full {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.match-badge--good {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.match-badge--low {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.recipe-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+.recipe-ready {
+  color: #15803d;
+  font-weight: 600;
+}
+
+.recipe-missing {
+  color: #b45309;
+  font-weight: 500;
+}
