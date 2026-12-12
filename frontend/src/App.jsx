@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
+import { Link, Route, Routes } from "react-router-dom";
 import { API_URL } from "./config";
 import IngredientSearch from "./components/IngredientSearch";
 import PantryBasket from "./components/PantryBasket";
 import RecipeGrid from "./components/RecipeGrid";
+import RecipeDetail from "./components/RecipeDetail";
 import "./App.css";
 
 const PANTRY_STORAGE_KEY = "dikotla_pantry";
 
 function App() {
-
-
   const [pantry, setPantry] = useState(() => {
     try {
       const saved = localStorage.getItem(PANTRY_STORAGE_KEY);
@@ -25,6 +25,7 @@ function App() {
   const [recipesLoading, setRecipesLoading] = useState(false);
   const [recipesError, setRecipesError] = useState(null);
   const [hasSearchedRecipes, setHasSearchedRecipes] = useState(false);
+
 
   useEffect(() => {
     if (pantry.length > 0) {
@@ -67,7 +68,7 @@ function App() {
     setRecipesError(null);
   }
 
-  async function handleFindRecipes(ingredients = pantry) {
+  async function handleFindRecipes(ingredient = pantry) {
     if (pantry.length === 0) return;
 
     try {
@@ -102,26 +103,56 @@ function App() {
   return (
     <main className="app-container">
       <header className="app-header">
-        <h1>Dikotla</h1>
+        <h1>
+          <Link to="/" className="brand-link">
+            Dikotla
+          </Link>
+        </h1>
         <p>Find recipes from what you already have in your kitchen.</p>
       </header>
 
-      <div className="workspace-grid">
-        <IngredientSearch onSelectIngredient={handleAddIngredient} />
-        <PantryBasket
-          items={pantry}
-          onRemove={handleRemoveIngredient}
-          onClear={handleClearPantry}
-        />
-      </div>
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <>
+              <div className="workspace-grid">
+                <IngredientSearch onSelectIngredient={handleAddIngredient} />
+                <PantryBasket
+                  items={pantry}
+                  onRemove={handleRemoveIngredient}
+                  onClear={handleClearPantry}
+                  isSearching={recipesLoading}
+                />
+              </div>
 
-      <RecipeGrid
-        recipes={recipes}
-        loading={recipesLoading}
-        error={recipesError}
-        hasSearched={hasSearchedRecipes}
-        pantryCount={pantry.length}
-      />
+              <RecipeGrid
+                recipes={recipes}
+                loading={recipesLoading}
+                error={recipesError}
+                hasSearched={hasSearchedRecipes}
+                pantryCount={pantry.length}
+              />
+            </>
+          }
+        />
+
+        <Route 
+          path="/recipes/:id" 
+          element={<RecipeDetail pantry={pantry} />} />
+
+        <Route
+          path="*"
+          element={
+            <section className="not-found-box">
+              <h2>Page not found</h2>
+              <Link to="/" className="back-btn">
+                ← Back to Dikotla
+              </Link>
+            </section>
+          }
+        />
+      </Routes>
     </main>
   );
 }
