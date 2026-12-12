@@ -2,13 +2,14 @@ import { useEffect, useState } from "react";
 import { API_URL } from "./config";
 import IngredientSearch from "./components/IngredientSearch";
 import PantryBasket from "./components/PantryBasket";
+import RecipeGrid from "./components/RecipeGrid";
 import "./App.css";
 
 const PANTRY_STORAGE_KEY = "dikotla_pantry";
 
 function App() {
 
-  // Lazy initializer reads localStorage once on initial mount
+
   const [pantry, setPantry] = useState(() => {
     try {
       const saved = localStorage.getItem(PANTRY_STORAGE_KEY);
@@ -20,41 +21,17 @@ function App() {
     }
   });
 
-  // Check backend health once on mount
+  const [recipes, setRecipes] = useState([]);
+  const [recipesLoading, setRecipesLoading] = useState(false);
+  const [recipesError, setRecipesError] = useState(null);
+  const [hasSearchedRecipes, setHasSearchedRecipes] = useState(false);
+
   useEffect(() => {
-    const controller = new AbortController();
-
-    async function checkHealth() {
-      try {
-        setHealthLoading(true);
-        setHealthError(null);
-
-        const response = await fetch(`${API_URL}/api/health`, {
-          signal: controller.signal,
-        });
-
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
-        }
-
-        const data = await response.json();
-        setStatus(data.status);
-      } catch (err) {
-        if (err.name === "AbortError") return;
-        setHealthError("Unable to reach backend API");
-      } finally {
-        if (!controller.signal.aborted) {
-          setHealthLoading(false);
-        }
-      }
+    if (pantry.length > 0) {
+      void handleFindRecipes(pantry);
     }
+  }, [pantry]);
 
-    checkHealth();
-
-    return () => controller.abort();
-  }, []);
-
-  // Persist pantry changes to localStorage whenever pantry updates
   useEffect(() => {
     try {
       localStorage.setItem(PANTRY_STORAGE_KEY, JSON.stringify(pantry));
@@ -66,18 +43,60 @@ function App() {
   function handleAddIngredient(ingredient) {
     setPantry((prev) => {
       if (prev.some((item) => item.id === ingredient.id)) {
-        return prev; // Prevent duplicates
+        return prev;
       }
       return [...prev, ingredient];
     });
   }
 
   function handleRemoveIngredient(ingredientId) {
-    setPantry((prev) => prev.filter((item) => item.id !== ingredientId));
+    const updated = pantry.filter((item) => item.id !== ingredientId);
+    setPantry(updated);
+
+    if (updated.length === 0) {
+      setRecipes([]);
+      setHasSearchedRecipes(false);
+      setRecipesError(null);
+    }
   }
 
   function handleClearPantry() {
     setPantry([]);
+    setRecipes([]);
+    setHasSearchedRecipes(false);
+    setRecipesError(null);
+  }
+
+  async function handleFindRecipes(ingredients = pantry) {
+    if (pantry.length === 0) return;
+
+    try {
+      setRecipesLoading(true);
+      setRecipesError(null);
+      setHasSearchedRecipes(true);
+
+      const response = await fetch(`${API_URL}/api/recipes/suggest`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          ingredientIds: pantry.map((item) => item.id),
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      const data = await response.json();
+      setRecipes(data);
+    } catch {
+      setRecipesError("Could not load recipe suggestions. Please try again.");
+      setRecipes([]);
+    } finally {
+      setRecipesLoading(false);
+    }
   }
 
   return (
@@ -95,6 +114,14 @@ function App() {
           onClear={handleClearPantry}
         />
       </div>
+
+      <RecipeGrid
+        recipes={recipes}
+        loading={recipesLoading}
+        error={recipesError}
+        hasSearched={hasSearchedRecipes}
+        pantryCount={pantry.length}
+      />
     </main>
   );
 }
