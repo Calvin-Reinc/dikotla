@@ -1,5 +1,7 @@
+import { Link } from "react-router-dom";
+
 function RecipeCard({ recipe }) {
-  const { title, prepTime, matchedCount, totalCount, missingCount, matchPercent } = recipe;
+  const { id, title, prepTime, matchedCount, totalCount, missingCount, matchPercent } = recipe;
 
   let badgeClass = "match-badge match-badge--low";
   if (matchPercent === 100) {
@@ -16,21 +18,24 @@ function RecipeCard({ recipe }) {
   }
 
   return (
-    <article className="recipe-card">
-      <div className="recipe-card-top">
-        <h3 className="recipe-card-title">{title}</h3>
-        <span className={badgeClass}>
-          {matchedCount}/{totalCount} matched · {matchPercent}%
-        </span>
-      </div>
+    <Link to={`/recipes/${id}`} className="recipe-card-link">
+      <article className="recipe-card">
+        <div className="recipe-card-top">
+          <h3 className="recipe-card-title">{title}</h3>
+          <span className={badgeClass}>
+            {matchedCount}/{totalCount} matched · {matchPercent}%
+          </span>
+        </div>
 
-      <div className="recipe-card-meta">
-        <span>Prep time: {prepTime} mins</span>
-        <span className={missingCount === 0 ? "recipe-ready" : "recipe-missing"}>
-          {missingText}
-        </span>
-      </div>
-    </article>
+        <div className="recipe-card-meta">
+          <span>Prep time: {prepTime} mins</span>
+          <span className={missingCount === 0 ? "recipe-ready" : "recipe-missing"}>
+            {missingText}
+          </span>
+          <span className="recipe-card-cta">View recipe →</span>
+        </div>
+      </article>
+    </Link>
   );
 }
 

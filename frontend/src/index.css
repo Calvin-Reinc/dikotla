@@ -334,3 +334,150 @@
   color: #b45309;
   font-weight: 500;
 }
+
+.brand-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.recipe-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.recipe-card-link .recipe-card {
+  height: 100%;
+  box-sizing: border-box;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+}
+
+.recipe-card-link:hover .recipe-card {
+  transform: translateY(-2px);
+  border-color: #93c5fd;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.recipe-card-cta {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #2563eb;
+}
+
+.recipe-detail {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.back-btn {
+  align-self: flex-start;
+  display: inline-block;
+  background: #f3f4f6;
+  color: #111827;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.back-btn:hover {
+  background: #e5e7eb;
+}
+
+.detail-header h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.75rem;
+}
+
+.detail-description {
+  margin: 0 0 0.85rem;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+.detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  font-size: 0.9rem;
+  color: #374151;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 0.65rem 1rem;
+}
+
+.detail-section h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.2rem;
+}
+
+.detail-ingredients-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.detail-ingredient-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.ingredient-row--have {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.ingredient-row--missing {
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+
+.ingredient-badge {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.ingredient-badge--have {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.ingredient-badge--missing {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.recipe-steps {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  line-height: 1.6;
+  color: #1f2937;
+}
+
+.not-found-box {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
