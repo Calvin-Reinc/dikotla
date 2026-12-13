@@ -402,5 +402,129 @@
   {
     "name": "almond",
     "category": "nut"
+  },
+  {
+    "name": "butternut",
+    "category": "vegetable"
+  },
+  {
+    "name": "beetroot",
+    "category": "vegetable"
+  },
+  {
+    "name": "morogo",
+    "category": "vegetable"
+  },
+  {
+    "name": "amadumbe",
+    "category": "vegetable"
+  },
+  {
+    "name": "maize meal",
+    "category": "grain"
+  },
+  {
+    "name": "samp",
+    "category": "grain"
+  },
+  {
+    "name": "sorghum",
+    "category": "grain"
+  },
+  {
+    "name": "barley",
+    "category": "grain"
+  },
+  {
+    "name": "dried beans",
+    "category": "legume"
+  },
+  {
+    "name": "boerewors",
+    "category": "meat"
+  },
+  {
+    "name": "biltong",
+    "category": "meat"
+  },
+  {
+    "name": "beef chuck",
+    "category": "meat"
+  },
+  {
+    "name": "oxtail",
+    "category": "meat"
+  },
+  {
+    "name": "snoek",
+    "category": "seafood"
+  },
+  {
+    "name": "pilchards",
+    "category": "seafood"
+  },
+  {
+    "name": "amasi",
+    "category": "dairy"
+  },
+  {
+    "name": "chakalaka",
+    "category": "pantry"
+  },
+  {
+    "name": "atchar",
+    "category": "pantry"
+  },
+  {
+    "name": "chutney",
+    "category": "pantry"
+  },
+  {
+    "name": "peri-peri sauce",
+    "category": "pantry"
+  },
+  {
+    "name": "apricot jam",
+    "category": "pantry"
+  },
+  {
+    "name": "raisins",
+    "category": "pantry"
+  },
+  {
+    "name": "yeast",
+    "category": "pantry"
+  },
+  {
+    "name": "brown sugar",
+    "category": "pantry"
+  },
+  {
+    "name": "dried apricot",
+    "category": "fruit"
+  },
+  {
+    "name": "rooibos",
+    "category": "pantry"
+  },
+  {
+    "name": "vegetable stock",
+    "category": "pantry"
+  },
+  {
+    "name": "beef stock",
+    "category": "pantry"
+  },
+  {
+    "name": "bay leaf",
+    "category": "herb"
+  },
+  {
+    "name": "curry leaves",
+    "category": "herb"
+  },
+  {
+    "name": "coriander seed",
+    "category": "spice"
   }
 ]

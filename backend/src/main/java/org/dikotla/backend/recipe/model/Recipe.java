@@ -45,6 +45,13 @@ public class Recipe {
     public void addIngredient(Ingredient ingredient, double quantity, String unit) {
         this.ingredients.add(new RecipeIngredient(this, ingredient, quantity, unit));
     }
+    public void updateDetails(String description, int prepTimeMinutes, int servings, String instructions) {
+        this.description = description;
+        this.prepTimeMinutes = prepTimeMinutes;
+        this.servings = servings;
+        this.instructions = instructions;
+    }
+
 
     public Long getId() { return id; }
     public String getTitle() { return title; }

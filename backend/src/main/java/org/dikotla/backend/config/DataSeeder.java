@@ -16,6 +16,7 @@ import tools.jackson.databind.json.JsonMapper;
 import java.io.InputStream;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Component
@@ -44,41 +45,103 @@ public class DataSeeder implements CommandLineRunner {
     }
 
     private void seedIngredients() throws Exception {
-        if (ingredientRepository.count() > 0) {
-            log.info("Ingredients already seeded, skipping.");
-            return;
-        }
+        Map<String, Ingredient> existingByName = ingredientRepository.findAll().stream()
+                .collect(Collectors.toMap(i -> i.getName().toLowerCase(), i -> i));
 
         try (InputStream is = new ClassPathResource("data/ingredients.json").getInputStream()) {
             List<IngredientSeed> seeds = jsonMapper.readValue(is, new TypeReference<>() {});
-            List<Ingredient> entities = seeds.stream()
-                    .map(s -> new Ingredient(s.name().trim().toLowerCase(), s.category().trim().toLowerCase()))
-                    .toList();
-            ingredientRepository.saveAll(entities);
-            log.info("Seeded {} ingredients.", entities.size());
+            int added = 0;
+            int updated = 0;
+
+            for (IngredientSeed s : seeds) {
+                String name = s.name().trim().toLowerCase();
+                String category = s.category().trim().toLowerCase();
+
+                Ingredient existing = existingByName.get(name);
+                if (existing == null) {
+                    ingredientRepository.save(new Ingredient(name, category));
+                    added++;
+                } else if (!existing.getCategory().equals(category)) {
+                    existing.setCategory(category);
+                    ingredientRepository.save(existing);
+                    updated++;
+                }
+            }
+            log.info("Ingredients sync complete: {} added, {} updated.", added, updated);
         }
     }
 
     private void seedRecipes() throws Exception {
-        if (recipeRepository.count() > 0) {
-            log.info("Recipes already seeded, skipping.");
-            return;
-        }
-
         Map<String, Ingredient> ingredientByName = ingredientRepository.findAll().stream()
-                .collect(Collectors.toMap(
-                        i -> i.getName().toLowerCase(),
-                        i -> i
-                ));
+                .collect(Collectors.toMap(i -> i.getName().toLowerCase(), i -> i));
+
+        Map<String, Recipe> existingByTitle = recipeRepository.findAllWithIngredients().stream()
+                .collect(Collectors.toMap(r -> r.getTitle().toLowerCase(), r -> r));
 
         try (InputStream is = new ClassPathResource("data/recipes.json").getInputStream()) {
             List<RecipeSeed> seeds = jsonMapper.readValue(is, new TypeReference<>() {});
-            List<Recipe> recipes = seeds.stream()
-                    .map(seed -> toRecipeEntity(seed, ingredientByName))
-                    .toList();
-            recipeRepository.saveAll(recipes);
-            log.info("Seeded {} recipes.", recipes.size());
+            int added = 0;
+            int updated = 0;
+
+            for (RecipeSeed seed : seeds) {
+                String title = seed.title().trim();
+                String description = seed.description().trim();
+                String instructions = String.join("\n", seed.steps());
+
+                Recipe existing = existingByTitle.get(title.toLowerCase());
+                if (existing == null) {
+                    recipeRepository.save(toRecipeEntity(seed, ingredientByName));
+                    added++;
+                } else if (hasRecipeChanged(existing, seed, description, instructions)) {
+                    existing.updateDetails(description, seed.prepTimeMinutes(), seed.servings(), instructions);
+                    existing.getIngredients().clear();
+                    recipeRepository.saveAndFlush(existing); // flush DELETEs before re-inserting
+
+                    for (RecipeIngredientSeed item : seed.ingredients()) {
+                        Ingredient ingredient = resolveIngredient(item.name(), title, ingredientByName);
+                        existing.addIngredient(ingredient, item.quantity(), item.unit());
+                    }
+                    recipeRepository.save(existing);
+                    updated++;
+                }
+            }
+            log.info("Recipes sync complete: {} added, {} updated.", added, updated);
         }
+    }
+
+    private boolean hasRecipeChanged(
+            Recipe existing,
+            RecipeSeed seed,
+            String description,
+            String instructions) {
+        if (!existing.getDescription().equals(description)
+                || existing.getPrepTimeMinutes() != seed.prepTimeMinutes()
+                || existing.getServings() != seed.servings()
+                || !existing.getInstructions().equals(instructions)) {
+            return true;
+        }
+
+        Set<String> currentIngredients = existing.getIngredients().stream()
+                .map(ri -> ri.getIngredient().getName().toLowerCase() + "|" + ri.getQuantity() + "|" + ri.getUnit())
+                .collect(Collectors.toSet());
+
+        Set<String> seedIngredients = seed.ingredients().stream()
+                .map(i -> i.name().trim().toLowerCase() + "|" + i.quantity() + "|" + i.unit())
+                .collect(Collectors.toSet());
+
+        return !currentIngredients.equals(seedIngredients);
+    }
+
+    private Ingredient resolveIngredient(
+            String name,
+            String recipeTitle,
+            Map<String, Ingredient> ingredientByName) {
+        Ingredient ingredient = ingredientByName.get(name.trim().toLowerCase());
+        if (ingredient == null) {
+            throw new IllegalStateException(
+                    "Recipe '" + recipeTitle + "' references unknown ingredient: '" + name + "'");
+        }
+        return ingredient;
     }
 
     private Recipe toRecipeEntity(RecipeSeed seed, Map<String, Ingredient> ingredientByName) {

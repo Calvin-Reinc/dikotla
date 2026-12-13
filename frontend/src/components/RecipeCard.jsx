@@ -23,7 +23,7 @@ function RecipeCard({ recipe }) {
         <div className="recipe-card-top">
           <h3 className="recipe-card-title">{title}</h3>
           <span className={badgeClass}>
-            {matchedCount}/{totalCount} matched · {matchPercent}%
+            {matchedCount}/{totalCount} matched 
           </span>
         </div>
 
