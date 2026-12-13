@@ -5,6 +5,7 @@ import IngredientSearch from "./components/IngredientSearch";
 import PantryBasket from "./components/PantryBasket";
 import RecipeGrid from "./components/RecipeGrid";
 import RecipeDetail from "./components/RecipeDetail";
+import StatusBanner from "./components/StatusBanner";
 import "./App.css";
 
 const PANTRY_STORAGE_KEY = "dikotla_pantry";
@@ -109,13 +110,15 @@ function App() {
           </Link>
         </h1>
         <p>Find recipes from what you already have in your kitchen.</p>
+        
       </header>
-
+      
       <Routes>
         <Route
           path="/"
           element={
             <>
+              <StatusBanner />
               <div className={`workspace-grid${pantry.length === 0 ? " workspace-grid--empty" : ""}`}>
                 <IngredientSearch onSelectIngredient={handleAddIngredient} />
                 <PantryBasket
