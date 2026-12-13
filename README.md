@@ -5,7 +5,6 @@
 Dikotla is a recipe-planning app that matches your pantry ingredients to recipes. Search for ingredients, add them to your pantry, and explore suggestions ranked by how much of each recipe you can make.
 
 ## What you can do
-
 - Search the ingredient list and build a pantry.
 - Keep your pantry between visits with browser storage.
 - See recipe suggestions ranked by ingredient match, including what you have and what is missing.
