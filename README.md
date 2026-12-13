@@ -16,11 +16,13 @@ Dikotla is a recipe-planning app that matches your pantry ingredients to recipes
 **Demo:** https://dikotla.vercel.app
 - "Note: Initial request may take a few seconds if the backend container is waking up."
 
-![Dikotla Demo](docs/screenshots/demo.gif)
+<p align="center">
+  <img src="docs/screenshots/demo.gif" width="60%" alt="Suggestions" />
+</p>
 
 <p align="center">
-  <img src="docs/screenshots/ipad.png" width="32%" alt="Suggestions" />
-  <img src="docs/screenshots/iphone.png" width="32%" alt="Recipe detail" />
+  <img src="docs/screenshots/ipad.png" width="48%" alt="Suggestions" />
+  <img src="docs/screenshots/iphone.png" width="48%" alt="Recipe detail" />
 </p>
 
 ## About
