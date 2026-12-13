@@ -116,7 +116,7 @@ function App() {
           path="/"
           element={
             <>
-              <div className="workspace-grid">
+              <div className={`workspace-grid${pantry.length === 0 ? " workspace-grid--empty" : ""}`}>
                 <IngredientSearch onSelectIngredient={handleAddIngredient} />
                 <PantryBasket
                   items={pantry}

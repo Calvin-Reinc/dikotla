@@ -1,10 +1,11 @@
+
 spring:
   application:
     name: dikotla
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/dikotla}
-    username: ${DB_USER:dikotla}
-    password: ${DB_PASSWORD:dikotla}
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/dikotla}
+    username: ${SPRING_DATASOURCE_USERNAME:dikotla}
+    password: ${SPRING_DATASOURCE_PASSWORD:dikotla}
   jpa:
     hibernate:
       ddl-auto: validate
@@ -12,4 +13,8 @@ spring:
     open-in-view: false
   flyway:
     enabled: true
+    locations: classpath:db/migration
 
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}

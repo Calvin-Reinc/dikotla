@@ -3,11 +3,7 @@ import RecipeCard from "./RecipeCard";
 function RecipeGrid({ recipes, loading, error, hasSearched, pantryCount }) {
   function renderContent() {
     if (pantryCount === 0) {
-      return (
-        <p className="recipes-message">
-          Add ingredients to your pantry first to get recipe suggestions.
-        </p>
-      );
+      return ;
     }
 
     if (loading) {
@@ -42,17 +38,18 @@ function RecipeGrid({ recipes, loading, error, hasSearched, pantryCount }) {
       </div>
     );
   }
-
+  
   return (
-    <section className="suggestions-section">
-      <h2>
-        Recipe Suggestions
-        {hasSearched && !loading && !error && pantryCount > 0
-          ? ` (${recipes.length})`
-          : ""}
-      </h2>
-      {renderContent()}
-    </section>
+      <section className="suggestions-section">
+        <h2>
+          {pantryCount > 0 ? "Recipe Suggestions" : ""}
+          
+          {hasSearched && !loading && !error && pantryCount > 0
+            ? ` (${recipes.length})`
+            : ""}
+        </h2>
+        {renderContent()}
+      </section>
   );
 }
 

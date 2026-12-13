@@ -50,7 +50,7 @@ function RecipeDetail({ pantry }) {
     return (
       <section className="recipe-detail">
         <button type="button" className="back-btn" onClick={() => navigate("/")}>
-          ← Back to suggestions
+          Back to suggestions
         </button>
         <p className="recipes-message">Loading recipe details...</p>
       </section>
@@ -61,7 +61,7 @@ function RecipeDetail({ pantry }) {
     return (
       <section className="recipe-detail">
         <button type="button" className="back-btn" onClick={() => navigate("/")}>
-          ← Back to suggestions
+          Back to suggestions
         </button>
         <p className="recipes-error">{error || "Recipe not found."}</p>
       </section>
@@ -79,7 +79,7 @@ function RecipeDetail({ pantry }) {
   return (
     <article className="recipe-detail">
       <button type="button" className="back-btn" onClick={() => navigate("/")}>
-        ← Back to suggestions
+        Back to suggestions
       </button>
 
       <header className="detail-header">
