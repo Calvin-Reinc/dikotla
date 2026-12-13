@@ -11,12 +11,34 @@ Dikotla is a recipe-planning app that matches your pantry ingredients to recipes
 - See recipe suggestions ranked by ingredient match, including what you have and what is missing.
 - Open a recipe to view its ingredients, quantities, preparation time, servings, and instructions.
 
+## MVP DEMO
+
+**Demo:** https://dikotla.vercel.app
+- "Note: Initial request may take a few seconds if the backend container is waking up."
+
+<p align="center">
+  <img src="docs/screenshots/demo.gif" width="60%" alt="Suggestions" />
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/ipad.png" width="48%" alt="Suggestions" />
+  <img src="docs/screenshots/iphone.png" width="48%" alt="Recipe detail" />
+</p>
+
+## About
+### Build In Progress
+
+- The MVP is running. You can send a query to get ingredients by name, and get suggested recipes(API)
+- Frontend is connected to the Api, it renders suggested recipes and search bar to send query.
+- If you want to see the full scope of the project. Head to BACKLOG.md
+  
 ## Built with
 
-- **Backend:** Java (17-compatible; Java 21 recommended), Spring Boot 4, Spring MVC, Spring Data JPA, Bean Validation
+- **Backend:** Java 21, Spring Boot 4, Spring MVC, Spring Data JPA, Bean Validation
 - **Database:** PostgreSQL 16, with Flyway schema migrations
 - **Frontend:** React 19, React Router, and Vite
 - **Local database setup:** Docker Compose
+- **SDLC:** Agile/Scrum
 
 ## Before you start
 
