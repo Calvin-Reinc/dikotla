@@ -68,7 +68,6 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(DuplicateEmailException.class)
     public ResponseEntity<ErrorResponse> handleDuplicateEmail(DuplicateEmailException ex) {
-        // Match whatever your ErrorResponse record/constructor from TS-02 looks like!
         return ResponseEntity
                 .status(HttpStatus.CONFLICT) // 409
                 .body(new ErrorResponse(409, ex.getMessage(), Instant.now()));
