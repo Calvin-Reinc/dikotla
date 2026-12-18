@@ -55,6 +55,13 @@ h3 {
   font-family: var(--font-display);
 }
 
+h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--color-ink);
+}
+
 #root {
   min-height: 100vh;
 }
